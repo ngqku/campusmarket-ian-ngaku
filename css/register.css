@@ -1,0 +1,240 @@
+
+/* --------------------------------------------------------------------------
+   1. Design System & CSS Custom Properties (:root)
+   -------------------------------------------------------------------------- */
+:root {
+  /* Brand Color Palette */
+  --color-primary: #800000;        /* Tech Marketplace Indigo */
+  --color-primary-hover: #CC0A00;  /* Dark Indigo */
+  --color-primary-light: #EEF2FF;  /* Subtle Indigo Tint */
+  --color-primary-border: #280201; /* Indigo Accent Border */
+
+  /* Neutral Surface & Background System */
+  --color-bg: #F9FAFB;             /* Soft Neutral Page Background */
+  --color-surface: #FFFFFF;        /* Pure White Card/Header Surface */
+  --color-surface-subtle: #F3F4F6; /* Light Contrast Background */
+  --color-border: #E5E7EB;         /* Standard Subtle Divider */
+  --color-border-dark: #D1D5DB;    /* Interactive Border */
+
+  /* High-Contrast Typography */
+  --color-text-primary: #111827;   /* Deep Slate/Gray for Headings & Price */
+  --color-text-secondary: #4B5563; /* Readable Slate for Paragraphs */
+  --color-text-muted: #6B7280;     /* Muted Slate for Meta Details & Labels */
+  --color-text-inverse: #FFFFFF;   /* White text on Primary */
+
+  /* Semantic Condition Badges */
+  --badge-like-new-bg: #DEF7EC;
+  --badge-like-new-text: #03543F;
+  --badge-good-bg: #E1EFFE;
+  --badge-good-text: #1E429F;
+  --badge-usable-bg: #FEF3C7;
+  --badge-usable-text: #92400E;
+
+  /* Typography Stack */
+  --font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Box Shadows for Micro-Elevation */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.03);
+  --shadow-card-hover: 0 16px 24px -4px rgba(79, 70, 229, 0.12), 0 6px 8px -4px rgba(0, 0, 0, 0.04);
+
+  /* Border Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+
+  /* Transitions */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 220ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --------------------------------------------------------------------------
+   2. Reset & Base Typography
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 100%; /* 16px base */
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--color-bg);
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Base Headings & Links */
+h1, h2, h3, h4 {
+  color: var(--color-text-primary);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--color-primary-hover);
+}
+
+/* --------------------------------------------------------------------------
+   3. Global Sticky Navigation Bar
+   -------------------------------------------------------------------------- */
+.global-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+
+/* --------------------------------------------------------------------------
+   4. Buttons & Interactive Controls
+   -------------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0.65rem 1.35rem;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: var(--transition-base);
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: var(--color-text-inverse);
+  box-shadow: 0 2px 4px rgba(79, 70, 229, 0.25);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-hover);
+  color: var(--color-text-inverse);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(79, 70, 229, 0.35);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   12. Register & Login Form
+   -------------------------------------------------------------------------- */
+       /* Page layout styling for register form */
+    .register-container {
+      max-width: 580px;
+      margin: 2.5rem auto;
+      padding: 2rem;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      border: 1px solid #e2e8f0;
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-group label {
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      font-size: 0.9rem;
+      color: #334155;
+    }
+
+    .form-group input {
+      padding: 0.75rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    .password-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .password-wrapper input {
+      width: 100%;
+      padding-right: 4.5rem;
+    }
+
+    .toggle-pw-btn {
+      position: absolute;
+      right: 0.5rem;
+      background: none;
+      border: none;
+      color: #2563eb;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0.4rem;
+    }
+
+    .file-preview-box {
+      margin-top: 0.5rem;
+      max-height: 150px;
+      display: none;
+      border-radius: 6px;
+      border: 1px dashed #cbd5e1;
+      object-fit: contain;
+    }
+
+    .alert-box {
+      padding: 0.85rem;
+      border-radius: 6px;
+      margin-bottom: 1.25rem;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .alert-error {
+      background-color: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    .alert-success {
+      background-color: #f0fdf4;
+      color: #166534;
+      border: 1px solid #bbf7d0;
+    }
+
+
+    
