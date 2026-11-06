@@ -1,4 +1,3 @@
-
 /* --------------------------------------------------------------------------
    1. Design System & CSS Custom Properties (:root)
    -------------------------------------------------------------------------- */
@@ -320,6 +319,7 @@ a:hover {
   max-width: 1500px;
   margin: 0 auto;
   padding: 0 clamp(2rem, 5vw, 4rem);
+  margin: 5rem auto 0 auto;
 }
 
 /* --------------------------------------------------------------------------
@@ -1089,3 +1089,275 @@ a:hover {
 }
 
 
+
+
+/* --------------------------------------------------------------------------
+   12. Home Page Refresh: Compact Hero & Tighter Spacing
+   (Placed last so these rules override the earlier ones)
+   -------------------------------------------------------------------------- */
+.hero,
+.hero-section {
+  --hero-tint: #FDF0EC;   /* Warm tint that matches the maroon brand colour */
+  min-height: auto;       /* Height now follows the content, not the screen */
+  padding: 2rem 0;
+  background:
+    radial-gradient(circle at 8% 10%, rgba(204, 10, 0, 0.10), transparent 35%),
+    radial-gradient(circle at 95% 90%, rgba(128, 0, 0, 0.10), transparent 40%),
+    var(--hero-tint);
+}
+
+.hero-container {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;    /* Centre both columns so neither leaves a big gap */
+  gap: 2.5rem;
+  max-width: 1200px;      /* Same width as the header, so edges line up */
+  padding: 0 1.5rem;
+}
+
+.hero-content {
+  max-width: none;
+  align-self: center;
+  padding-top: 0;
+}
+
+.hero-showcase {
+  max-width: none;
+}
+
+.hero-pill-badge {
+  background-color: var(--color-surface);
+  border-color: rgba(128, 0, 0, 0.25);
+  margin-bottom: 0.85rem;
+}
+
+.hero-title {
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  font-weight: 800;
+  margin-bottom: 0.75rem;
+}
+
+/* Marker-pen underline beneath the highlighted words */
+.highlight {
+  background: linear-gradient(transparent 70%, rgba(255, 184, 0, 0.45) 70%);
+}
+
+.hero-subtitle {
+  margin-bottom: 1.25rem;
+}
+
+.hero-cta-group {
+  margin-bottom: 1rem;
+}
+
+#hero-cta-browse::after {
+  content: "\2192";      /* Arrow drawn by CSS, so the HTML text is unchanged */
+  margin-left: 0.5rem;
+  transition: transform var(--transition-fast);
+}
+
+#hero-cta-browse:hover::after {
+  transform: translateX(4px);
+}
+
+/* Trust points */
+.hero-perks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.1rem;
+  list-style: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 1.25rem;
+}
+
+.hero-perks li::before {
+  content: "\2713";
+  color: var(--color-primary);
+  margin-right: 0.35rem;
+}
+
+/* Buy / Sell / Swap cards */
+.hero-actions-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+.hero-action-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0.75rem 0.5rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: 0.775rem;
+  color: var(--color-text-muted);
+  transition: var(--transition-base);
+}
+
+.hero-action-card strong {
+  font-size: 0.95rem;
+  color: var(--color-text-primary);
+}
+
+.hero-action-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-md);
+}
+
+.hero-action-icon {
+  font-size: 1.35rem;
+}
+
+/* Slider */
+.slider-wrapper {
+  padding: 1rem 1rem 0.75rem;
+}
+
+.slider-status-pill,
+.seller-avatar + span {
+  white-space: nowrap;
+}
+
+.slider-status-pill {
+  background-color: var(--color-primary);
+  color: var(--color-text-inverse);
+}
+
+.slide {
+  padding: 1rem;
+}
+
+.slide-image-frame {
+  width: 100%;
+  height: 100%;
+}
+
+.price-save {
+  align-self: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--badge-like-new-bg);
+  color: var(--badge-like-new-text);
+  white-space: nowrap;
+}
+
+.slide-price-tag {
+  flex-wrap: wrap;
+}
+
+/* The badge sits on the photo, so make it part of the text row instead */
+.slide-meta-row .condition-badge {
+  position: static;
+}
+
+/* Wider screens: photo on the left, details on the right (much shorter) */
+@media (min-width: 601px) {
+  .slide-inner {
+    flex-direction: row;
+    align-items: center;
+    gap: 1.25rem;
+    text-align: left;
+  }
+
+  .slide-image-container {
+    flex: 0 0 46%;
+    aspect-ratio: 4/5 !important;   /* !important beats the earlier !important */
+    margin-bottom: 0;
+  }
+
+  .slide-content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .slide-meta-row,
+  .slide-price-tag,
+  .slide-actions {
+    justify-content: flex-start;
+  }
+}
+
+/* Tighter "Why Choose" section */
+.features-section {
+  padding: 2.75rem 0;
+}
+
+.section-header {
+  margin-bottom: 1.75rem;
+}
+
+.section-header h2 {
+  font-size: 1.75rem;
+  margin-bottom: 0.4rem;
+}
+
+.features-grid {
+  gap: 1.25rem;
+}
+
+.feature-card {
+  padding: 1.5rem 1.25rem;
+  border-top: 4px solid var(--color-primary);
+}
+
+.feature-icon-bubble {
+  margin-bottom: 0.85rem;
+  background-color: #FDF0EC;
+}
+
+.global-footer {
+  padding: 2.5rem 0 1.5rem;
+}
+
+.footer-grid {
+  margin-bottom: 2rem;
+}
+
+/* Tablets and phones: stack the two columns */
+@media (max-width: 992px) {
+  .hero-container {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+
+  .hero-perks {
+    justify-content: center;
+  }
+
+  /* Let the header wrap onto two rows instead of running off the screen */
+  .nav-wrapper {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 0.75rem 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .slide-image-container {
+    aspect-ratio: 4/3 !important;
+  }
+
+  .hero-container {
+    padding: 0 1rem;
+    gap: 1.25rem;
+  }
+
+  .hero-section {
+    padding: 1.25rem 0;
+  }
+
+  .hero-action-card {
+    padding: 0.5rem 0.25rem;
+  }
+
+  .hero-action-icon {
+    display: none;        /* Saves height on small screens */
+  }
+}
