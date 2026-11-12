@@ -1,3 +1,4 @@
+
 /* --------------------------------------------------------------------------
    1. Design System & CSS Custom Properties (:root)
    -------------------------------------------------------------------------- */
@@ -319,7 +320,6 @@ a:hover {
   max-width: 1500px;
   margin: 0 auto;
   padding: 0 clamp(2rem, 5vw, 4rem);
-  margin: 5rem auto 0 auto;
 }
 
 /* --------------------------------------------------------------------------
@@ -1359,5 +1359,57 @@ a:hover {
 
   .hero-action-icon {
     display: none;        /* Saves height on small screens */
+  }
+}
+
+/* Loading and error message for fetched products */
+.load-status {
+  text-align: center;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.load-status.error {
+  background-color: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+}
+
+/* Loading and error message for fetched products */
+.load-status {
+  text-align: center;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.load-status.error {
+  background-color: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+}
+
+/* Loading and error message for fetched products */
+.load-status {
+  text-align: center;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.load-status.error {
+  background-color: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+}
+
+/* Very narrow phones: let the logo tag drop to a second line */
+@media (max-width: 360px) {
+  .brand-logo {
+    flex-wrap: wrap;
   }
 }

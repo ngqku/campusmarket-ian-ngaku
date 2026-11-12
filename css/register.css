@@ -238,3 +238,49 @@ a:hover {
 
 
     
+
+/* Messages fade and slide in (this replaces display: none, which cannot animate) */
+.alert-box {
+  display: block;
+  max-height: 0;
+  padding: 0 0.85rem;
+  margin-bottom: 0;
+  border-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, opacity 0.4s ease, padding 0.4s ease;
+}
+
+.alert-box.show {
+  max-height: 10rem;
+  padding: 0.85rem;
+  margin-bottom: 1.25rem;
+  border-width: 1px;
+  opacity: 1;
+}
+
+/* Confirmation animation for a successful registration */
+.alert-success.show {
+  animation: successPop 0.7s ease;
+}
+
+@keyframes successPop {
+  0%   { transform: scale(0.8); }
+  50%  { transform: scale(1.06); box-shadow: 0 0 0 10px rgba(22, 101, 52, 0.15); }
+  75%  { transform: scale(0.97); }
+  100% { transform: scale(1); box-shadow: none; }
+}
+
+/* Keep the form inside narrow screens */
+@media (max-width: 600px) {
+  .register-container {
+    width: 100%;
+    margin: 1rem 0;
+    padding: 1.25rem;
+  }
+
+  .form-group input {
+    width: 100%;
+    min-width: 0;
+  }
+}

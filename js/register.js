@@ -92,9 +92,21 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
       // CHECK 1: Ensuring no crucial fields are left empty
-      if (!fullName || !campusId || !phone || !email || !password || !confirmPassword) {
-        showAlert('Please fill in all required text fields before submitting.', 'error');
-        return;
+      const requiredFields = [
+        { input: fullNameInput, name: 'Full Name' },
+        { input: campusIdInput, name: 'Campus Student ID Number' },
+        { input: phoneInput, name: 'Phone Number' },
+        { input: emailInput, name: 'Campus Email Address' },
+        { input: passwordInput, name: 'Password' },
+        { input: confirmPasswordInput, name: 'Confirm Password' }
+      ];
+
+      for (let i = 0; i < requiredFields.length; i++) {
+        if (!requiredFields[i].input.value.trim()) {
+          showAlert(`${requiredFields[i].name} is empty. Please fill it in.`, 'error');
+          requiredFields[i].input.focus();
+          return;
+        }
       }
 
       if (!hasUploadedFile) {
@@ -102,10 +114,10 @@ document.addEventListener('DOMContentLoaded', function () {
         return;
       }
 
-      //CHECK 2: Ensuring phone number is valid (10 digits, numeric only)
-      const phoneRegex = /^\d{10}$/;
+      //CHECK 2: Ensuring phone number is valid (0712345678 or +254712345678)
+      const phoneRegex = /^(\d{10}|\+254\d{9})$/;
       if (!phoneRegex.test(phone)) {
-        showAlert('Please enter a valid 10-digit phone number (numbers only).', 'error');
+        showAlert('Phone number must be 10 digits (0712345678) or +254 followed by 9 digits, with no spaces.', 'error');
         phoneInput.focus();
         return;
       }
@@ -114,7 +126,13 @@ document.addEventListener('DOMContentLoaded', function () {
       // CHECK 3: Validating standard email pattern (e.g. user@domain.com)
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       if (!emailRegex.test(email)) {
-        showAlert('Please enter a valid campus email address (e.g., student@campus.edu).', 'error');
+        let emailMessage = 'Email needs text before the @ and a domain with a dot after it, like student@campus.edu.';
+        if (!email.includes('@')) {
+          emailMessage = 'Email must contain an @ symbol.';
+        } else if (email.includes(' ')) {
+          emailMessage = 'Email cannot contain spaces.';
+        }
+        showAlert(emailMessage, 'error');
         emailInput.focus();
         return;
       }
@@ -158,12 +176,15 @@ document.addEventListener('DOMContentLoaded', function () {
       alertBox.classList.add('alert-success');
     }
 
-    alertBox.style.display = 'block';
+    // Reading the width makes the browser apply the reset, so the animation replays
+    void alertBox.offsetWidth;
+    alertBox.classList.add('show');
+    alertBox.scrollIntoView({ block: 'nearest' });
   }
 
   function hideAlert() {
     if (alertBox) {
-      alertBox.style.display = 'none';
+      alertBox.classList.remove('show');
       alertBox.textContent = '';
     }
   }

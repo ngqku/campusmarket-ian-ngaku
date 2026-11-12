@@ -899,4 +899,135 @@ a:hover {
   width: 100%;
 }
 
+/* Loading and error message for fetched products */
+.load-status {
+  text-align: center;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
 
+.load-status.error {
+  background-color: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+}
+
+/* Loading and error message for fetched products */
+.load-status {
+  text-align: center;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.load-status.error {
+  background-color: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+}
+
+/* Loading and error message for fetched products */
+.load-status {
+  text-align: center;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.load-status.error {
+  background-color: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+}
+
+/* Add to cart is now a <button>, so give it the look the link had */
+.btn-addtocart {
+  font-family: inherit;
+  line-height: inherit;
+  cursor: pointer;
+}
+
+/* Gallery */
+.gallery {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.gallery[hidden] {
+  display: none;
+}
+
+.gallery-figure {
+  flex: 1;
+  min-width: 0;
+  max-width: 560px;
+  text-align: center;
+}
+
+.gallery-image {
+  width: 100%;
+  height: 260px;
+  object-fit: contain;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.gallery-btn {
+  flex-shrink: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background-color: var(--color-surface);
+  color: var(--color-primary);
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: var(--transition-base);
+}
+
+.gallery-btn:hover {
+  background-color: var(--color-primary);
+  color: var(--color-text-inverse);
+}
+
+/* Quantity error: fades and slides open */
+.field-error {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  padding: 0 0.75rem;
+  color: #991b1b;
+  font-weight: 600;
+  font-size: 0.85rem;
+  transition: max-height 0.3s ease, opacity 0.3s ease, padding 0.3s ease;
+}
+
+.field-error.show {
+  max-height: 6rem;
+  opacity: 1;
+  padding: 0.5rem 0.75rem;
+}
+
+/* Let the header wrap instead of running off narrow screens */
+@media (max-width: 992px) {
+  .nav-wrapper {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 0.75rem 0;
+  }
+}
+
+/* Very narrow phones: let the logo tag drop to a second line */
+@media (max-width: 360px) {
+  .brand-logo {
+    flex-wrap: wrap;
+  }
+}

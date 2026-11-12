@@ -67,7 +67,7 @@
             >
           </div>
           <div class="cart-container">
-            <button class="btn btn-secondary cart-nav-btn" id="cart-nav-btn" onclick="toggleCartDrawer()">
+            <button class="btn btn-secondary cart-nav-btn" id="cart-nav-btn">
               🛒 <span class="cart-label">Cart</span> 
               (<span id="global-cart-count">0</span>) 
               — <span class="currency-label">KES</span> <span id="global-cart-total">0</span>
@@ -78,11 +78,11 @@
         <!-- Static Category Pill Navigation -->
         <nav class="category-filters-nav" aria-label="Product categories">
             <ul class="category-filter-list" id="category-filter-pills">
-              <li><a href="javascript:void(0)" class="filter-pill active" onclick="setCategory('all', this)">All Items</a></li>
-              <li><a href="javascript:void(0)" class="filter-pill" onclick="setCategory('books', this)">Books</a></li>
-              <li><a href="javascript:void(0)" class="filter-pill" onclick="setCategory('dorm', this)">Dorm Furnishings</a></li>
-              <li><a href="javascript:void(0)" class="filter-pill" onclick="setCategory('electronics', this)">Electronics</a></li>
-              <li><a href="javascript:void(0)" class="filter-pill" onclick="setCategory('lab', this)">Lab Equipment</a></li>
+              <li><a href="javascript:void(0)" class="filter-pill active" data-category="all">All Items</a></li>
+              <li><a href="javascript:void(0)" class="filter-pill" data-category="books">Books</a></li>
+              <li><a href="javascript:void(0)" class="filter-pill" data-category="dorm">Dorm Furnishings</a></li>
+              <li><a href="javascript:void(0)" class="filter-pill" data-category="electronics">Electronics</a></li>
+              <li><a href="javascript:void(0)" class="filter-pill" data-category="lab">Lab Equipment</a></li>
             </ul>
         </nav>
 
@@ -146,7 +146,7 @@
               </div>
 
               <div class="card-action-block">
-                <a href="javascript:void(0)" class="btn-addtocart" id="btn-addtocart-1" onclick="addToCart(1)">Add to cart</a>
+                <a href="javascript:void(0)" class="btn-addtocart" id="btn-addtocart-1">Add to cart</a>
               </div>
             </div>
             <div class="live-calc-box" style="margin-top: 0rem; padding: 0.75rem; background: #f8fafc; border-radius: 8px; border: 1px solid #e2e8f0;">
@@ -198,7 +198,7 @@
               </div>
 
               <div class="card-action-block">
-                <a href="javascript:void(0)" class="btn-addtocart" id="btn-addtocart-2" onclick="addToCart(2)">Add to cart</a>
+                <a href="javascript:void(0)" class="btn-addtocart" id="btn-addtocart-2">Add to cart</a>
               </div>
             </div>
             <div class="live-calc-box" style="margin-top: 0rem; padding: 0.75rem; background: #f8fafc; border-radius: 8px; border: 1px solid #e2e8f0;">
@@ -249,7 +249,7 @@
               </div>
 
               <div class="card-action-block">
-                <a href="javascript:void(0)" class="btn-addtocart" id="btn-addtocart-3" onclick="addToCart(3)">Add to cart</a>
+                <a href="javascript:void(0)" class="btn-addtocart" id="btn-addtocart-3">Add to cart</a>
               </div>
             </div>
             <div class="live-calc-box" style="margin-top: 0rem; padding: 0.75rem; background: #f8fafc; border-radius: 8px; border: 1px solid #e2e8f0;">
@@ -300,7 +300,7 @@
               </div>
 
               <div class="card-action-block">
-                <a href="javascript:void(0)" class="btn-addtocart" id="btn-addtocart-4" onclick="addToCart(4)">Add to cart</a>
+                <a href="javascript:void(0)" class="btn-addtocart" id="btn-addtocart-4">Add to cart</a>
               </div>
             </div>
             <div class="live-calc-box" style="margin-top: 0rem; padding: 0.75rem; background: #f8fafc; border-radius: 8px; border: 1px solid #e2e8f0;">
@@ -351,7 +351,7 @@
               </div>
 
               <div class="card-action-block">
-                <a href="javascript:void(0)" class="btn-addtocart" id="btn-addtocart-5" onclick="addToCart(5)">Add to cart</a>
+                <a href="javascript:void(0)" class="btn-addtocart" id="btn-addtocart-5">Add to cart</a>
               </div>
             </div>
             <div class="live-calc-box" style="margin-top: 0rem; padding: 0.75rem; background: #f8fafc; border-radius: 8px; border: 1px solid #e2e8f0;">
@@ -402,7 +402,7 @@
               </div>
 
               <div class="card-action-block">
-                <a href="javascript:void(0)" class="btn-addtocart" id="btn-addtocart-6" onclick="addToCart(6)">Add to cart</a>
+                <a href="javascript:void(0)" class="btn-addtocart" id="btn-addtocart-6">Add to cart</a>
               </div>
             </div>
             <div class="live-calc-box" style="margin-top: 0rem; padding: 0.75rem; background: #f8fafc; border-radius: 8px; border: 1px solid #e2e8f0;">
@@ -453,7 +453,7 @@
               </div>
 
               <div class="card-action-block">
-                <a href="javascript:void(0)" class="btn-addtocart" id="btn-addtocart-7" onclick="addToCart(7)">Add to cart</a>
+                <a href="javascript:void(0)" class="btn-addtocart" id="btn-addtocart-7">Add to cart</a>
               </div>
             </div>
             <div class="live-calc-box" style="margin-top: 0rem; padding: 0.75rem; background: #f8fafc; border-radius: 8px; border: 1px solid #e2e8f0;">
@@ -503,7 +503,7 @@
               </div>
 
               <div class="card-action-block">
-                <a href="javascript:void(0)" class="btn-addtocart" id="btn-addtocart-8" onclick="addToCart(8)">Add to cart</a>
+                <a href="javascript:void(0)" class="btn-addtocart" id="btn-addtocart-8">Add to cart</a>
               </div>
             </div>
             <div class="live-calc-box" style="margin-top: 0rem; padding: 0.75rem; background: #f8fafc; border-radius: 8px; border: 1px solid #e2e8f0;">
@@ -521,12 +521,12 @@
   <!-- ======================================================================
       Persistent Slide-out Cart Drawer & Overlay
       ====================================================================== -->
-  <div class="cart-overlay" id="cart-overlay" onclick="toggleCartDrawer()"></div>
+  <div class="cart-overlay" id="cart-overlay"></div>
 
   <aside class="cart-drawer" id="cart-drawer" aria-label="Shopping Cart">
     <div class="cart-drawer-header">
       <h3>Your Selected Items</h3>
-      <button class="cart-close-btn" onclick="toggleCartDrawer()" aria-label="Close cart">&times;</button>
+      <button class="cart-close-btn" aria-label="Close cart">&times;</button>
     </div>
 
     <div class="cart-drawer-body" id="cart-items-list">
@@ -538,7 +538,7 @@
         <span>Total Amount:</span>
         <strong>KES <span id="drawer-cart-total">0</span></strong>
       </div>
-      <button class="btn btn-primary btn-checkout" onclick="alert('Proceeding to student seller hand-off!')">
+      <button class="btn btn-primary btn-checkout">
         Proceed to Hand-Off
       </button>
     </div>
